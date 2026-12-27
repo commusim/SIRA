@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIRA — 样本浏览器 | Wenzhe Li</title>
+<meta name="description" content="SIRA 在图文不一致时对识别 → 校验 → 推理能力链做实例级评测：720 个样本，已开源 11 个模型的评测结果。">
+<link rel="canonical" href="https://commusim.github.io/SIRA/zh/explorer.html">
+<link rel="alternate" hreflang="en" href="https://commusim.github.io/SIRA/explorer.html">
+<link rel="alternate" hreflang="zh-CN" href="https://commusim.github.io/SIRA/zh/explorer.html">
+<link rel="alternate" hreflang="x-default" href="https://commusim.github.io/SIRA/explorer.html">
+<meta property="og:title" content="SIRA — 样本浏览器 | Wenzhe Li">
+<meta property="og:description" content="SIRA 在图文不一致时对识别 → 校验 → 推理能力链做实例级评测：720 个样本，已开源 11 个模型的评测结果。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://commusim.github.io/SIRA/zh/explorer.html">
+<meta property="og:image" content="https://commusim.github.io/SIRA/figs/fig1_motivation.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230b0f1a'/%3E%3Ctext x='50' y='62' font-size='40' font-family='Georgia' text-anchor='middle' fill='url(%23g)'%3EWL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.STATIC_LANG='zh';window.REPO_SEG='/SIRA';window.LANG_KEY='sira-lang';
+(function(){try{
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+  var q=new URLSearchParams(location.search).get('lang');
+  var mine=null,parent=null;
+  try{mine=localStorage.getItem(window.LANG_KEY)}catch(e){}
+  try{parent=localStorage.getItem('hp-lang')}catch(e){}
+  var want=q||mine||parent;
+  if(!want||want===window.STATIC_LANG)return;
+  var raw=location.pathname,hasIndex=/index\.html$/.test(raw);
+  var p=raw.replace(/index\.html$/,'');
+  var rest=p.slice(window.REPO_SEG.length);
+  var isZh=/^\/zh(\/|$)/.test(rest);
+  if((want==='zh')===isZh)return;
+  var t=window.REPO_SEG+(want==='zh'?'/zh':'')+rest.replace(/^\/zh/,'');
+  if(hasIndex)t+='index.html';
+  location.replace(t+(location.hash||''));
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/viewer/viewer.css">
+<script defer src="../assets/viewer/common.js"></script>
+<script defer src="../assets/viewer/sira.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "name": "Towards Scientific Image Reliable Reasoning Assessment", "headline": "Towards Scientific Image Reliable Reasoning Assessment", "author": [{"@type": "Person", "name": "Wenzhe Li"}, {"@type": "Person", "name": "Liang Chen"}, {"@type": "Person", "name": "Qihang Yan"}, {"@type": "Person", "name": "Junying Wang"}, {"@type": "Person", "name": "Yijin Guo"}, {"@type": "Person", "name": "Farong Wen"}, {"@type": "Person", "name": "Chi Zhang"}, {"@type": "Person", "name": "Chunyi Li"}, {"@type": "Person", "name": "Zicheng Zhang"}, {"@type": "Person", "name": "Guangtao Zhai"}], "url": "https://commusim.github.io/SIRA/", "inLanguage": ["en", "zh"]}, {"@type": "Dataset", "name": "SIRA — Towards Scientific Image Reliable Reasoning Assessment", "description": "SIRA evaluates, at the instance level, the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree: 720 samples and the results of 11 models.", "url": "https://commusim.github.io/SIRA/", "sameAs": ["https://github.com/commusim/SIRA-Eval", "https://huggingface.co/datasets/commusim-hf/SIRA-Bench", "https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results"], "license": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench/resolve/main/DATA_LICENSE.md"}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="https://commusim.github.io/">SIRA <span>· Wenzhe Li</span></a>
+  <nav><a href="../index.html#insight" class="hide-sm">核心结论</a><a href="../index.html#benchmark" class="hide-sm">数据集与流程</a><a href="../index.html#leaderboard">排行榜</a><span class="current">样本浏览器</span><a href="../index.html#bibtex">BibTeX</a></nav>
+  <a class="lang-switch" href="../explorer.html" aria-label="Switch language"
+     onclick="try{localStorage.setItem('sira-lang','en');if(location.hash)this.href+=location.hash}catch(e){}">
+    <span class="ls-opt ls-en">EN</span><span class="ls-opt ls-zh">中文</span><span class="ls-knob"></span>
+  </a>
+</div></header>
+<main class="wrap">
+  <section class="hero compact" id="top"><img class="mark-img" src="../assets/logos/sira_logo.png" alt="SIRA"><h1>SIRA</h1><p class="subtitle">样本浏览器</p><p class="crumb"><a href="../index.html">← 返回项目页</a></p></section>
+  <section id="explorer" class="vx-sec">
+  <h2>样本浏览器</h2>
+  <p class="vx-lead">每个样本：图像、四种文本条件、三个问题及其参考答案，以及每个模型的原始回答、评分与 judge 记录。结果筛选可以单独找出“翻转”样本：模型在原文上答对，文本与图冲突后答错。</p>
+<div id="sira-explorer" data-base="../data/" data-thumbs="../thumbs/"></div>
+<noscript><p class="vx-note">The sample explorer needs JavaScript. Every file is also available on Hugging Face.</p></noscript>
+</section>
+<section id="data" class="vx-sec">
+  <p class="vx-eyebrow">07 · 数据与口径</p>
+  <h2>数据与口径</h2>
+  <p class="vx-lead">来源、协议与已知缺口。</p>
+<div class="vx-data"><div class="vx-block"><h4>已发布内容</h4><div class="vx-text">评测集仓库包含 720 张原图、710 张经复核的图像变体、四种文本条件，以及问题与参考答案。结果仓库为每个模型的每个评测项保存一条记录：原始回答、评分，以及开放题的 judge 记录。发布记录复现了评测运行时的冻结输入，发布过程没有重新调用模型。</div></div><div class="vx-block"><h4>口径提醒</h4><div class="vx-text">Judge 分数来自本地部署的 judge 模型，而非人工标注。10 个样本没有图像变体，53 个样本没有全局冲突文本，两者都按真实分母计算。8 个样本中的 21 个校验参考标签不可机评，已从校验分母中排除。模型名称为运行时记录的 API 模型名。</div></div></div>
+</section>
+
+  
+</main>
+<footer><div class="wrap">
+  <div class="logos"><img class="" src="../assets/logos/sira_logo.png" alt="SIRA"></div>
+  <div class="row"><a href="https://commusim.github.io/">← Wenzhe Li</a> · <a href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench/resolve/main/DATA_LICENSE.md" target="_blank" rel="noopener">Data use notice</a></div>
+  <div class="mono">static site · github pages · no tracking</div>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('copybib');if(!b)return;b.addEventListener('click',function(){
+  var t=document.getElementById('bib').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1400);});})();
+</script>
+</body>
+</html>

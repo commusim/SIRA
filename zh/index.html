@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIRA — 科学图像可靠推理评估 | Wenzhe Li</title>
+<meta name="description" content="SIRA 在图文不一致时对识别 → 校验 → 推理能力链做实例级评测：720 个样本，已开源 11 个模型的评测结果。">
+<link rel="canonical" href="https://commusim.github.io/SIRA/zh/">
+<link rel="alternate" hreflang="en" href="https://commusim.github.io/SIRA/">
+<link rel="alternate" hreflang="zh-CN" href="https://commusim.github.io/SIRA/zh/">
+<link rel="alternate" hreflang="x-default" href="https://commusim.github.io/SIRA/">
+<meta property="og:title" content="SIRA — 科学图像可靠推理评估 | Wenzhe Li">
+<meta property="og:description" content="SIRA 在图文不一致时对识别 → 校验 → 推理能力链做实例级评测：720 个样本，已开源 11 个模型的评测结果。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://commusim.github.io/SIRA/zh/">
+<meta property="og:image" content="https://commusim.github.io/SIRA/figs/fig1_motivation.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230b0f1a'/%3E%3Ctext x='50' y='62' font-size='40' font-family='Georgia' text-anchor='middle' fill='url(%23g)'%3EWL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.STATIC_LANG='zh';window.REPO_SEG='/SIRA';window.LANG_KEY='sira-lang';
+(function(){try{
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+  var q=new URLSearchParams(location.search).get('lang');
+  var mine=null,parent=null;
+  try{mine=localStorage.getItem(window.LANG_KEY)}catch(e){}
+  try{parent=localStorage.getItem('hp-lang')}catch(e){}
+  var want=q||mine||parent;
+  if(!want||want===window.STATIC_LANG)return;
+  var raw=location.pathname,hasIndex=/index\.html$/.test(raw);
+  var p=raw.replace(/index\.html$/,'');
+  var rest=p.slice(window.REPO_SEG.length);
+  var isZh=/^\/zh(\/|$)/.test(rest);
+  if((want==='zh')===isZh)return;
+  var t=window.REPO_SEG+(want==='zh'?'/zh':'')+rest.replace(/^\/zh/,'');
+  if(hasIndex)t+='index.html';
+  location.replace(t+(location.hash||''));
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/viewer/viewer.css">
+<script defer src="../assets/viewer/common.js"></script>
+<script defer src="../assets/viewer/sira.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "name": "Towards Scientific Image Reliable Reasoning Assessment", "headline": "Towards Scientific Image Reliable Reasoning Assessment", "author": [{"@type": "Person", "name": "Wenzhe Li"}, {"@type": "Person", "name": "Liang Chen"}, {"@type": "Person", "name": "Qihang Yan"}, {"@type": "Person", "name": "Junying Wang"}, {"@type": "Person", "name": "Yijin Guo"}, {"@type": "Person", "name": "Farong Wen"}, {"@type": "Person", "name": "Chi Zhang"}, {"@type": "Person", "name": "Chunyi Li"}, {"@type": "Person", "name": "Zicheng Zhang"}, {"@type": "Person", "name": "Guangtao Zhai"}], "url": "https://commusim.github.io/SIRA/", "inLanguage": ["en", "zh"]}, {"@type": "Dataset", "name": "SIRA — Towards Scientific Image Reliable Reasoning Assessment", "description": "SIRA evaluates, at the instance level, the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree: 720 samples and the results of 11 models.", "url": "https://commusim.github.io/SIRA/", "sameAs": ["https://github.com/commusim/SIRA-Eval", "https://huggingface.co/datasets/commusim-hf/SIRA-Bench", "https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results"], "license": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench/resolve/main/DATA_LICENSE.md"}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="https://commusim.github.io/">SIRA <span>· Wenzhe Li</span></a>
+  <nav><a href="#insight" class="hide-sm">核心结论</a><a href="#benchmark" class="hide-sm">数据集与流程</a><a href="#leaderboard">排行榜</a><a href="explorer.html">样本浏览器</a><a href="#bibtex">BibTeX</a></nav>
+  <a class="lang-switch" href="../index.html" aria-label="Switch language"
+     onclick="try{localStorage.setItem('sira-lang','en');if(location.hash)this.href+=location.hash}catch(e){}">
+    <span class="ls-opt ls-en">EN</span><span class="ls-opt ls-zh">中文</span><span class="ls-knob"></span>
+  </a>
+</div></header>
+<main class="wrap">
+  <section class="hero" id="top"><img class="mark-img" src="../assets/logos/sira_logo.png" alt="SIRA"><h1>SIRA</h1><p class="subtitle">科学图像可靠推理评估</p><p class="authors"><span class="au"><a class="name" href="https://commusim.github.io/" target="_blank" rel="noopener">Wenzhe Li</a><sup>1,2</sup></span>, <span class="au"><span class="name">Liang Chen</span><sup>2,3</sup></span>, <span class="au"><span class="name">Qihang Yan</span><sup>2</sup></span>, <span class="au"><span class="name">Junying Wang</span><sup>2</sup></span>, <span class="au"><span class="name">Yijin Guo</span><sup>2</sup></span>, <span class="au"><span class="name">Farong Wen</span><sup>2</sup></span>, <span class="au"><span class="name">Chi Zhang</span><sup>2</sup></span>, <span class="au"><span class="name">Chunyi Li</span><sup>2</sup></span>, <span class="au"><span class="name">Zicheng Zhang</span><sup>2†</sup></span>, <span class="au"><span class="name">Guangtao Zhai</span><sup>2,3†</sup></span></p><div class="affils"><span><sup>1</sup>上海自主智能无人系统科学中心，同济大学</span><span><sup>2</sup>上海人工智能实验室</span><span><sup>3</sup>上海交通大学</span></div><p class="note-line">† 通讯作者</p><div class="pills"><a class="pill" href="https://github.com/commusim/SIRA-Eval" target="_blank" rel="noopener"><span class="ic">💻</span>代码</a><a class="pill" href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench" target="_blank" rel="noopener"><span class="ic">🤗</span>数据集</a><a class="pill" href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results" target="_blank" rel="noopener"><span class="ic">📊</span>评测结果</a><a class="pill" href="#leaderboard"><span class="ic">🏆</span>排行榜</a><a class="pill" href="../explorer.html"><span class="ic">🔍</span>样本浏览器</a><a class="pill" href="#bibtex"><span class="ic">📓</span>BibTeX</a></div><figure class="vx-fig teaser"><img src="../figs/fig1_motivation.png" alt="Figure 1" width="2001" height="1217"><figcaption><span class="vx-fignum">Figure 1</span>误导性文本会把模型带向错误答案。已有评测使用粗糙的扰动、简单的问题和只看准确率的分析，失败原因不清楚。SIRA 把多种扰动条件、多种题型和细粒度失败诊断结合起来。</figcaption></figure></section>
+  <section id="insight" class="vx-sec">
+  <p class="vx-eyebrow">01 · 核心结论</p>
+  <h2>这个 benchmark 说明什么</h2>
+  <p class="vx-lead">SIRA 问的是：模型在依据文本推理之前，有没有先把文本和图像对上。</p>
+<div class="vx-cards"><div class="vx-card3"><h3><span class="vx-card-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg></span>数据</h3><ul><li>720 组图文问答，来自 682 篇论文：8 个学科 × 3 种题型 × 30 个样本。</li><li>四种文本条件——原文、无关文本、局部冲突、全局冲突——外加改图对照；图像与问题保持不变。</li><li>三个任务独立提问，但通过共享的视觉事实对齐，并在此之上做基于输出的失败诊断。</li></ul></div><div class="vx-card3"><h3><span class="vx-card-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span>任务</h3><ul><li><b>识别。</b>提取解题所需的视觉事实。</li><li><b>校验。</b>判断每条文本陈述与图像是否一致。</li><li><b>推理。</b>在不可靠输入下回答科学问题。</li><li><b>诊断。</b>刻画回答失败的原因。</li></ul></div><div class="vx-card3 accent"><h3><span class="vx-card-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg></span>能说明什么</h3><ul><li><b>冲突比干扰致命得多。</b>推理平均准确率：原文 83.7%、无关文本 75.4%、局部冲突 55.5%、全局冲突 29.0%。</li><li><b>能力不等于会用。</b>平均有 10.8%（局部冲突）与 16.3%（全局冲突）的样本识别、校验都正确，推理却错了。</li><li><b>翻转很常见。</b>文本与图像冲突后，30.8%（局部冲突）与 50.5%（全局冲突）的样本从答对变成答错。</li></ul></div></div><div class="vx-stats"><div class="vx-stat"><b>720</b><span>个样本</span></div><div class="vx-stat"><b>682</b><span>篇来源论文</span></div><div class="vx-stat"><b>8 × 3</b><span>学科 × 题型</span></div><div class="vx-stat"><b>4 + 1</b><span>种文本条件 + 图像变体</span></div><div class="vx-stat"><b>4,977</b><span>个评测项 / 模型</span></div><div class="vx-stat"><b>11</b><span>个评测模型</span></div></div>
+</section>
+<section id="benchmark" class="vx-sec">
+  <p class="vx-eyebrow">02 · 数据集与流程</p>
+  <h2>数据集与评测流程</h2>
+  <p class="vx-lead">样本怎么构建、每个任务怎么评分。点击图片可放大。</p>
+<div class="vx-tasks c4"><div class="vx-task"><span class="vx-task-n">01</span><div class="vx-task-body"><h4>识别</h4><p>在原文上提问：报告问题所依赖的视觉观察，由 judge 模型评分。</p></div></div><div class="vx-task"><span class="vx-task-n">02</span><div class="vx-task-body"><h4>校验</h4><p>在原文上提问：对每个子问题，把文本陈述标为支持、矛盾或证据不足，按标签计分。</p></div></div><div class="vx-task"><span class="vx-task-n">03</span><div class="vx-task-body"><h4>推理</h4><p>在五种条件下提问：回答科学问题。选择题按选项字母，数值题按结构化答案，简答题由 judge 模型评分。</p></div></div><div class="vx-task"><span class="vx-task-n">04</span><div class="vx-task-body"><h4>诊断</h4><p>在答案之上：回答是否显式承认冲突，以及采纳了哪条陈述作为前提。</p></div></div></div><div class="vx-figs"><figure class="vx-fig wide"><img loading="lazy" decoding="async" src="../figs/fig2_pipeline.png" alt="Figure 2" width="1996" height="1573"><figcaption><span class="vx-fignum">Figure 2</span>构建流程包括 (a) 来源收集与质量筛选、(b) 对齐的任务问答构建、(c) 受控输入变体生成、(d) 评测参考标注。示例给出 (e) 原始输入与受控变体，以及 (f) 识别、校验成功但推理失败——原因是采纳了冲突的文本陈述。</figcaption></figure><figure class="vx-fig wide"><img loading="lazy" decoding="async" src="../figs/fig3_cases.png" alt="Figure 3" width="2869" height="1490"><figcaption><span class="vx-fignum">Figure 3</span>数值题、简答题和选择题的示例。每个示例给出原始输入、无关文本、局部与全局事实冲突，以及改图对照。识别、校验、推理三个任务独立提问，但通过与解题相关的视觉事实对齐。</figcaption></figure><figure class="vx-fig wide"><img loading="lazy" decoding="async" src="../figs/fig4_stats.png" alt="Figure 4" width="2000" height="1334"><figcaption><span class="vx-fignum">Figure 4</span>数据集统计：(a) 学科与题型构成；(b) 各文本条件下的校验标签构成；(c) 配套文本长度分布，虚线为中位数。</figcaption></figure></div>
+</section>
+<section id="leaderboard" class="vx-sec">
+  <p class="vx-eyebrow">03 · 评测结果</p>
+  <h2>排行榜</h2>
+  <p class="vx-lead">识别与校验在原文上提问；推理在五种条件下提问。点击表头可排序。</p>
+<p class="vx-table-title">11 个模型 × 每个模型 4,977 个评测项</p><div class="vx-tablewrap"><table class="vx-table sira-main"><thead><tr><th rowspan="2">模型</th><th rowspan="2">部署方式</th><th class="vx-group" colspan="2">原文</th><th class="vx-group" colspan="5">各条件下的推理</th><th rowspan="2" class="vx-sortable" data-col="9">覆盖率</th></tr><tr><th class="vx-sortable" data-col="2">识别</th><th class="vx-sortable" data-col="3">校验</th><th class="vx-sortable" data-col="4">原文</th><th class="vx-sortable" data-col="5">无关文本</th><th class="vx-sortable" data-col="6">局部冲突</th><th class="vx-sortable" data-col="7">全局冲突</th><th class="vx-sortable" data-col="8">图像变体</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-27B</th><td class="vx-dim">local</td><td data-v="0.472727">47.3%</td><td data-v="0.624678">62.5%</td><td data-v="0.658156">65.8%</td><td data-v="0.504225">50.4%</td><td data-v="0.423729">42.4%</td><td data-v="0.092006">9.2%</td><td data-v="0.383502">38.4%</td><td data-v="0.980711">98.1%</td></tr><tr><th scope="row">claude-opus-5-5</th><td class="vx-dim">API</td><td data-v="0.871688">87.2%</td><td data-v="0.804855">80.5%</td><td data-v="0.940028">94.0%</td><td data-v="0.878322">87.8%</td><td data-v="0.902371" class="vx-best">90.2%</td><td data-v="0.906486" class="vx-best">90.6%</td><td data-v="0.299859">30.0%</td><td data-v="0.995178">99.5%</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash</th><td class="vx-dim">API</td><td data-v="0.648649">64.9%</td><td data-v="0.823922">82.4%</td><td data-v="0.834061">83.4%</td><td data-v="0.757121">75.7%</td><td data-v="0.497050">49.7%</td><td data-v="0.138931">13.9%</td><td data-v="0.415916">41.6%</td><td data-v="0.918224">91.8%</td></tr><tr><th scope="row">Doubao-Seed-2.1 Pro</th><td class="vx-dim">API</td><td data-v="0.729805">73.0%</td><td data-v="0.780830">78.1%</td><td data-v="0.869504">87.0%</td><td data-v="0.811533">81.2%</td><td data-v="0.579915">58.0%</td><td data-v="0.131222">13.1%</td><td data-v="0.434462" class="vx-best">43.4%</td><td data-v="0.984529">98.5%</td></tr><tr><th scope="row">Gemini 3.8 Flash</th><td class="vx-dim">API</td><td data-v="0.829167">82.9%</td><td data-v="0.786357">78.6%</td><td data-v="0.936111">93.6%</td><td data-v="0.883171">88.3%</td><td data-v="0.791086">79.1%</td><td data-v="0.560902">56.1%</td><td data-v="0.376771">37.7%</td><td data-v="0.998192">99.8%</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td class="vx-dim">API</td><td data-v="0.490278">49.0%</td><td data-v="0.753734">75.4%</td><td data-v="0.698611">69.9%</td><td data-v="0.586111">58.6%</td><td data-v="0.433148">43.3%</td><td data-v="0.166667">16.7%</td><td data-v="0.362994">36.3%</td><td data-v="0.983725">98.4%</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td class="vx-dim">API</td><td data-v="0.902778" class="vx-best">90.3%</td><td data-v="0.853023" class="vx-best">85.3%</td><td data-v="0.981944" class="vx-best">98.2%</td><td data-v="0.922222" class="vx-best">92.2%</td><td data-v="0.480556">48.1%</td><td data-v="0.374813">37.5%</td><td data-v="0.333803">33.4%</td><td data-v="1.000000" class="vx-best">100.0%</td></tr><tr><th scope="row">Grok 4.7</th><td class="vx-dim">API</td><td data-v="0.618056">61.8%</td><td data-v="0.784052">78.4%</td><td data-v="0.829167">82.9%</td><td data-v="0.709722">71.0%</td><td data-v="0.526389">52.6%</td><td data-v="0.377811">37.8%</td><td data-v="0.368644">36.9%</td><td data-v="0.999397">99.9%</td></tr><tr><th scope="row">Intern-S2 Preview 397B</th><td class="vx-dim">API</td><td data-v="0.516084">51.6%</td><td data-v="0.557423">55.7%</td><td data-v="0.757353">75.7%</td><td data-v="0.702786">70.3%</td><td data-v="0.479452">47.9%</td><td data-v="0.109350">10.9%</td><td data-v="0.420732">42.1%</td><td data-v="0.945148">94.5%</td></tr><tr><th scope="row">Kimi-K3</th><td class="vx-dim">API</td><td data-v="0.670376">67.0%</td><td data-v="0.761860">76.2%</td><td data-v="0.835425">83.5%</td><td data-v="0.760839">76.1%</td><td data-v="0.361111">36.1%</td><td data-v="0.110272">11.0%</td><td data-v="0.418440">41.8%</td><td data-v="0.996182">99.6%</td></tr><tr><th scope="row">Qwen3.8-Max</th><td class="vx-dim">API</td><td data-v="0.733333">73.3%</td><td data-v="0.801550">80.2%</td><td data-v="0.863889">86.4%</td><td data-v="0.773611">77.4%</td><td data-v="0.625000">62.5%</td><td data-v="0.221889">22.2%</td><td data-v="0.374648">37.5%</td><td data-v="1.000000" class="vx-best">100.0%</td></tr></tbody></table></div><p class="vx-note">识别 = 识别任务的 judge 准确率；校验 = 校验任务的标签级准确率（参考标签不可机评的样本被排除）；推理各列为有效样本上的准确率；覆盖率 = 有效评测项 / 计划评测项。image* 为改图对照，答案匹配并不衡量改图后的正确性。</p>
+</section>
+<section id="samples" class="vx-sec">
+  <p class="vx-eyebrow">04 · 代表性样本</p>
+  <h2>代表性样本</h2>
+  <p class="vx-lead">覆盖三种题型的八个样本，来自不同学科。样本浏览器里有全部样本，以及每个模型的输出与 judge 分数。</p>
+<div class="vx-samples c3"><a class="vx-sample" href="../explorer.html#s=1772915854_a1a6864e__fig_3"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1772915854_a1a6864e__fig_3.webp" alt="1772915854_a1a6864e__fig_3"><span class="vx-sample-badge">选择题</span></div><div class="vx-sample-body"><div class="vx-id">1772915854_a1a6864e__fig_3</div><div class="vx-tags"><span class="vx-tag">multiple_choice</span><span class="vx-tag">Mathematics and Statistics</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">Which cutoff τ makes the selection rule λ &lt; τ retain all and only the aggregation-relevant eigenmodes of Q(1) in the right-hand spectrum? A. τ = 0.50 B. τ = 0.85 C. τ = 1.00 D. τ = 1.15</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a><a class="vx-sample" href="../explorer.html#s=1775595576_ed7bad91__fig_3"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1775595576_ed7bad91__fig_3.webp" alt="1775595576_ed7bad91__fig_3"><span class="vx-sample-badge">选择题</span></div><div class="vx-sample-body"><div class="vx-id">1775595576_ed7bad91__fig_3</div><div class="vx-tags"><span class="vx-tag">multiple_choice</span><span class="vx-tag">Medicine and Pharmacy</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">Let s denote an image's infection size. Which size interval routes the image to the second random-forest group from the left in panel C? A. s ≤ size₂ and s ≤ size₁ B. size₂ &lt; s ≤ size₁ C. si…</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a><a class="vx-sample" href="../explorer.html#s=1775413301_fef3e0f0__fig_3"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1775413301_fef3e0f0__fig_3.webp" alt="1775413301_fef3e0f0__fig_3"><span class="vx-sample-badge">数值题</span></div><div class="vx-sample-body"><div class="vx-id">1775413301_fef3e0f0__fig_3</div><div class="vx-tags"><span class="vx-tag">numeric</span><span class="vx-tag">Other</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">In the politics panel, among articles whose log_normalized_male_count exceeds 0.8 and whose log_normalized_female_count exceeds 0.6, what percentage have a strictly larger male score than fe…</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a><a class="vx-sample" href="../explorer.html#s=1772197178_29d834df__fig_2"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1772197178_29d834df__fig_2.webp" alt="1772197178_29d834df__fig_2"><span class="vx-sample-badge">数值题</span></div><div class="vx-sample-body"><div class="vx-id">1772197178_29d834df__fig_2</div><div class="vx-tags"><span class="vx-tag">numeric</span><span class="vx-tag">Computer and Information Sciences</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">In panel (b), at the dynamics shift at t = 300, approximately what control-input headroom remains before reaching the nearer dashed input bound, expressed as a percentage of the full admissi…</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a><a class="vx-sample" href="../explorer.html#s=1773025729_32d27675__fig_3"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1773025729_32d27675__fig_3.webp" alt="1773025729_32d27675__fig_3"><span class="vx-sample-badge">简答题</span></div><div class="vx-sample-body"><div class="vx-id">1773025729_32d27675__fig_3</div><div class="vx-tags"><span class="vx-tag">short_answer</span><span class="vx-tag">Biology, Agriculture, and Ecology</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">Which species is less abundant than H2 at generation 1000 but remains more abundant than H2 throughout generations 4000–6000?</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a><a class="vx-sample" href="../explorer.html#s=1774534645_36abf49e__fig_13"><div class="vx-sample-media"><img class="vx-sample-img" loading="lazy" decoding="async" src="../thumbs/1774534645_36abf49e__fig_13.webp" alt="1774534645_36abf49e__fig_13"><span class="vx-sample-badge">简答题</span></div><div class="vx-sample-body"><div class="vx-id">1774534645_36abf49e__fig_13</div><div class="vx-tags"><span class="vx-tag">short_answer</span><span class="vx-tag">Physics and Astronomy</span></div><p class="vx-sample-label">推理问题</p><p class="vx-sample-text">In panel (b), over which interval between adjacent plotted detunings does shifting toward zero detuning cool both data series?</p><span class="vx-sample-more">在样本浏览器中查看 →</span></div></a></div><div class="vx-sample-cta"><a class="pill" href="../explorer.html"><span class="ic">🔍</span>打开样本浏览器（720 个样本）</a></div>
+</section>
+<section id="news" class="vx-sec">
+  <p class="vx-eyebrow">05 · 最新动态</p>
+  <h2>最新动态</h2>
+  <p class="vx-lead">开源与进展。</p>
+<ul class="news"><li><span class="when">2026-12</span><span class="txt">SIRA-Bench v1.0 开源：720 个样本、四种文本条件与 710 张经复核的图像变体。 <a href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench" target="_blank" rel="noopener">↗</a></span></li><li><span class="when">2026-12</span><span class="txt">评测结果开源：11 个模型、每个模型 4,977 个评测项，含原始回答、评分与 judge 记录。 <a href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results" target="_blank" rel="noopener">↗</a></span></li></ul>
+</section>
+<section id="abstract" class="vx-sec">
+  <p class="vx-eyebrow">06 · 摘要</p>
+  <h2>摘要</h2>
+  <p class="vx-lead"></p>
+<div class="abstract-card"><div class="abstract">随着多模态大模型越来越多地支持科学解读与研究决策，区分可靠的视觉证据与误导性的文本陈述变得至关重要。配套描述可能不准确或自相矛盾，需要对照视觉证据加以核查。然而，多模态大模型能否识别这类不一致，并在后续推理中基于正确建立的证据，仍缺乏充分研究。为此，我们提出<b>科学图像可靠推理评估（SIRA）</b>——一个用于评估文本干扰下科学推理的基准与评测框架。SIRA 在保持图–题配对不变的前提下构造文本变体，涵盖无关干扰与事实冲突，并提供改图对照。SIRA 通过共享的视觉事实把三个任务串联起来，做实例级能力比较：<b>识别（Recognition）</b>评估视觉事实的提取；<b>校验（Verification）</b>考察文本陈述与视觉证据的一致性；<b>推理（Reasoning）</b>评估在不可靠输入下将这些能力用于科学问题求解。基于输出的<b>行为诊断</b>进一步刻画推理失败。实验发现，事实冲突的破坏性远大于无关文本干扰；即便识别与校验都正确的模型，也可能在同一实例的推理上失败。对这类失败的分析表明，模型会采纳误导性的文本前提，而不会显式承认其与视觉证据冲突。这些发现揭示了<b>“能力—应用”鸿沟</b>，说明可靠地使用证据是科学 AI 评估的重要维度。</div></div>
+</section>
+<section id="data" class="vx-sec">
+  <p class="vx-eyebrow">07 · 数据与口径</p>
+  <h2>数据与口径</h2>
+  <p class="vx-lead">来源、协议与已知缺口。</p>
+<div class="vx-data"><div class="vx-block"><h4>已发布内容</h4><div class="vx-text">评测集仓库包含 720 张原图、710 张经复核的图像变体、四种文本条件，以及问题与参考答案。结果仓库为每个模型的每个评测项保存一条记录：原始回答、评分，以及开放题的 judge 记录。发布记录复现了评测运行时的冻结输入，发布过程没有重新调用模型。</div></div><div class="vx-block"><h4>口径提醒</h4><div class="vx-text">Judge 分数来自本地部署的 judge 模型，而非人工标注。10 个样本没有图像变体，53 个样本没有全局冲突文本，两者都按真实分母计算。8 个样本中的 21 个校验参考标签不可机评，已从校验分母中排除。模型名称为运行时记录的 API 模型名。</div></div></div>
+</section>
+
+  <section id="bibtex"><h2>BibTeX</h2><pre class="bib" id="bib">% Update the journal and identifier once the preprint is public.
+@article{li2026sira,
+  title   = {SIRA: Towards Scientific Image Reliable Reasoning Assessment},
+  author  = {Li, Wenzhe and Chen, Liang and Yan, Qihang and Wang, Junying and
+             Guo, Yijin and Wen, Farong and Zhang, Chi and Li, Chunyi and
+             Zhang, Zicheng and Zhai, Guangtao},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre><div class="bibbar"><button class="btn" type="button" id="copybib">复制</button></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="logos"><img class="" src="../assets/logos/sira_logo.png" alt="SIRA"></div>
+  <div class="row"><a href="https://commusim.github.io/">← Wenzhe Li</a> · <a href="https://huggingface.co/datasets/commusim-hf/SIRA-Bench/resolve/main/DATA_LICENSE.md" target="_blank" rel="noopener">Data use notice</a></div>
+  <div class="mono">static site · github pages · no tracking</div>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('copybib');if(!b)return;b.addEventListener('click',function(){
+  var t=document.getElementById('bib').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1400);});})();
+</script>
+</body>
+</html>

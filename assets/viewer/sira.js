@@ -408,21 +408,27 @@
       var rec = shard[id];
       if (!rec) { body.textContent = t("Sample not found in shard.", "分片中找不到该样本。"); return; }
       body.innerHTML = "";
-      var img = h("img", { src: idx.hf.bench + rec.image, alt: id });
-      var seg = h("div", { class: "vx-seg" });
-      var bOrig = h("button", { type: "button", class: "on", text: t("Original figure", "原图") });
-      var bVar = h("button", { type: "button", text: t("Image variant", "图像变体") });
-      bOrig.addEventListener("click", function () { img.src = idx.hf.bench + rec.image; bOrig.classList.add("on"); bVar.classList.remove("on"); });
-      bVar.addEventListener("click", function () { img.src = idx.hf.bench + rec.variant; bVar.classList.add("on"); bOrig.classList.remove("on"); });
-      if (!rec.variant) bVar.disabled = true;
-      seg.appendChild(bOrig); seg.appendChild(bVar);
-      var left = h("div", null,
-        h("div", { class: "vx-imgbar" }, seg, h("span", { class: "vx-spacer" }),
-          h("a", { class: "vx-btn", href: idx.hf.bench_repo, target: "_blank", rel: "noopener", text: "HF ↗" })),
-        h("div", { class: "vx-imgbox" }, img),
-        h("div", { class: "vx-note", text: t("The image-variant control is reasoning-only: it changes the figure, not the text.",
-          "图像变体只用于推理对照：改的是图，不是文本。") }));
-      var right = h("div", null, VX.block(t("Text conditions", "文本条件"), condBlock(rec)), qaBlocks(rec));
+      // original figure vs image variant: side by side, drag divider, or pixel difference.
+      // The figure gets the full modal width; prompt and answers sit below it.
+      body.appendChild(VX.compare({
+        orig: idx.hf.bench + rec.image,
+        variant: rec.variant ? idx.hf.bench + rec.variant : null,
+        origLabel: t("Original figure", "原图"),
+        variantLabel: t("Image variant", "图像变体"),
+        hints: {
+          side: ["Original figure and its image variant side by side. Click an image to enlarge it.",
+                 "原图与图像变体并排显示，点击图片可放大。"],
+          slide: ["Drag the divider: original figure on the left, image variant on the right.",
+                  "拖动分隔线：左侧为原图，右侧为图像变体。"],
+          diff: ["Red marks where the image variant differs from the original figure.",
+                 "红色标出图像变体与原图不一致的位置。"]
+        },
+        href: idx.hf.bench_repo
+      }));
+      body.appendChild(h("div", { class: "vx-note", text: t("The image-variant control is reasoning-only: it changes the figure, not the text.",
+        "图像变体只用于推理对照：改的是图，不是文本。") }));
+      var left = h("div", null, VX.block(t("Text conditions", "文本条件"), condBlock(rec)));
+      var right = h("div", null, qaBlocks(rec));
       body.appendChild(h("div", { class: "vx-cols" }, left, right));
 
       var tabs = h("div", { class: "vx-tabs" });

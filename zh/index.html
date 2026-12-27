@@ -98,14 +98,15 @@ window.STATIC_LANG='zh';window.REPO_SEG='/SIRA';window.LANG_KEY='sira-lang';
 <div class="vx-data"><div class="vx-block"><h4>已发布内容</h4><div class="vx-text">评测集仓库包含 720 张原图、710 张经复核的图像变体、四种文本条件，以及问题与参考答案。结果仓库为每个模型的每个评测项保存一条记录：原始回答、评分，以及开放题的 judge 记录。发布记录复现了评测运行时的冻结输入，发布过程没有重新调用模型。</div></div><div class="vx-block"><h4>口径提醒</h4><div class="vx-text">Judge 分数来自本地部署的 judge 模型，而非人工标注。10 个样本没有图像变体，53 个样本没有全局冲突文本，两者都按真实分母计算。8 个样本中的 21 个校验参考标签不可机评，已从校验分母中排除。模型名称为运行时记录的 API 模型名。</div></div></div>
 </section>
 
-  <section id="bibtex"><h2>BibTeX</h2><pre class="bib" id="bib">% Update the journal and identifier once the preprint is public.
-@article{li2026sira,
-  title   = {SIRA: Towards Scientific Image Reliable Reasoning Assessment},
-  author  = {Li, Wenzhe and Chen, Liang and Yan, Qihang and Wang, Junying and
-             Guo, Yijin and Wen, Farong and Zhang, Chi and Li, Chunyi and
-             Zhang, Zicheng and Zhai, Guangtao},
-  journal = {arXiv preprint},
-  year    = {2026}
+  <section id="bibtex"><h2>BibTeX</h2><pre class="bib" id="bib">% SIRA is under review: no preprint or proceedings entry exists yet.
+% TODO: replace the placeholders below once the paper is public.
+@misc{li2026sira,
+  title  = {Towards Scientific Image Reliable Reasoning Assessment},
+  author = {Li, Wenzhe and Chen, Liang and Yan, Qihang and Wang, Junying and
+            Guo, Yijin and Wen, Farong and Zhang, Chi and Li, Chunyi and
+            Zhang, Zicheng and Zhai, Guangtao},
+  year   = {2026},
+  note   = {Under review. Dataset: https://huggingface.co/datasets/commusim-hf/SIRA-Bench}
 }</pre><div class="bibbar"><button class="btn" type="button" id="copybib">复制</button></div></section>
 </main>
 <footer><div class="wrap">

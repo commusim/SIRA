@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://commusim.github.io/SIRA/sitemap.xml

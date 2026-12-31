@@ -4,6 +4,8 @@ Project page for **SIRA** — Towards Scientific Image Reliable Reasoning Assess
 
 Static site for GitHub Pages. Published at https://commusim.github.io/SIRA/ (Chinese: /zh/).
 
+[Paper](https://arxiv.org/abs/2612.42332) · [Code](https://github.com/commusim/SIRA-Eval) · [Dataset](https://huggingface.co/datasets/commusim-hf/SIRA-Bench) · [Results](https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results)
+
 | Path | Content |
 |---|---|
 | `index.html`, `zh/index.html` | The project page in English and Chinese |
